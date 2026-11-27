@@ -12,6 +12,7 @@ import {
   CircleX,
   Download,
   Layers,
+  MessageCircleQuestionMark,
   RotateCcw,
   Target,
   Zap,
@@ -24,6 +25,37 @@ import { useSessions, useStored } from '@/lib/storage';
 import { TOPIC_BY_ID, type TopicId } from '@/lib/topics';
 import { Markdown } from '@/components/ui/Markdown';
 import { DruTip } from '@/components/brand/DruTip';
+import { askDru } from '@/lib/dru-ai';
+
+/** Buka Coach Dru dengan soal, opsi, kunci, jawaban user, dan pembahasan sebagai konteks. */
+function askDruAbout(q: Question, chosen: string | undefined) {
+  const wrong = chosen && chosen !== q.answer;
+  askDru({
+    context: {
+      label: `Soal kuis #${q.id}`,
+      text: [
+        `Soal: ${q.prompt}`,
+        ...q.options.map(o => `${o.key}. ${o.text}`),
+        `Kunci jawaban: ${q.answer ?? '?'}`,
+        `Jawaban user: ${chosen ?? '(dilewati)'}${chosen ? (wrong ? ' (salah)' : ' (benar)') : ''}`,
+        `Pembahasan: ${q.explanation || '-'}`,
+      ].join('\n'),
+      suggestions: [
+        wrong ? `Kenapa ${chosen} salah dan ${q.answer} benar?` : `Kenapa jawabannya ${q.answer}?`,
+        'Jelaskan konsep di balik soal ini pelan-pelan',
+        'Kasih 1 soal mirip untuk latihan',
+      ],
+    },
+  });
+}
+
+function AskDruButton({ q, chosen }: { q: Question; chosen: string | undefined }) {
+  return (
+    <button type="button" onClick={() => askDruAbout(q, chosen)} className="btn mt-3 px-3 py-1.5 text-sm">
+      <MessageCircleQuestionMark className="size-4" /> Masih bingung? Tanya Dru
+    </button>
+  );
+}
 
 interface QuizSet {
   id: string;
@@ -479,6 +511,9 @@ function QuestionView({
                 Baca ulang: {TOPIC_BY_ID[q.topicKey as TopicId].title}
               </Link>
             )}
+            <div>
+              <AskDruButton q={q} chosen={chosen} />
+            </div>
           </div>
         )}
       </article>
@@ -634,6 +669,7 @@ function Results({
                     ))}
                   </ul>
                   <Markdown className="text-sm">{q.explanation}</Markdown>
+                  <AskDruButton q={q} chosen={yours} />
                 </div>
               </details>
             );

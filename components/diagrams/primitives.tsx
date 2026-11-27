@@ -1,14 +1,24 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import { RotateCcw, StepBack, StepForward } from 'lucide-react';
+import { useRef, type ReactNode } from 'react';
+import { MessageCircleQuestionMark, RotateCcw, StepBack, StepForward } from 'lucide-react';
+import { askDru } from '@/lib/dru-ai';
 
 export function Figure({ title, badge, children, caption }: { title: string; badge?: ReactNode; children: ReactNode; caption?: ReactNode }) {
+  const ref = useRef<HTMLElement>(null);
   return (
-    <figure className="rounded-lg border border-zinc-200 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+    <figure ref={ref} className="rounded-lg border border-zinc-200 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
       <figcaption className="mb-3 flex flex-wrap items-center gap-2">
         <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-zinc-500">{title}</span>
         {badge}
+        <button
+          type="button"
+          // innerText = keadaan diagram SAAT INI (mis. langkah event loop yang sedang tampil)
+          onClick={() => askDru({ context: { label: title, text: ref.current?.innerText ?? title } })}
+          className="ml-auto flex items-center gap-1 border-2 border-ink bg-white px-2 py-0.5 text-[12px] font-bold uppercase hover:bg-ink hover:text-white dark:border-zinc-200 dark:bg-zinc-950 dark:hover:bg-white dark:hover:text-ink"
+        >
+          <MessageCircleQuestionMark className="size-3.5" /> Tanya Dru
+        </button>
       </figcaption>
       {children}
       {caption && <p className="mt-3 text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400">{caption}</p>}

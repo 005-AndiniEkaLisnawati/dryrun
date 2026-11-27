@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { ArrowRight, ChevronRight, Lightbulb, TriangleExclamationPoint, Zap } from 'lucide-react';
+import { ArrowRight, ChevronRight, Lightbulb, MessageCircleQuestionMark, TriangleExclamationPoint, Zap } from 'lucide-react';
 import type { CheatGroup, MdSection } from '@/lib/parse-content';
 import type { TopicId } from '@/lib/topics';
 import { useStored } from '@/lib/storage';
@@ -14,6 +14,7 @@ import { FetchCachingToggle, MiddlewareToProxy, ParamsPromiseFlow, ServerClientB
 import { RequestResponseDiagram, StatusCodeGrid, TokenLifecycle } from '@/components/diagrams/ApiDiagrams';
 import { BoxModelDiagram, FlexPlayground, GitBranchGraph, ScrumCycle, TestingPyramid } from '@/components/diagrams/CssDiagrams';
 import { DruTip } from '@/components/brand/DruTip';
+import { askDru } from '@/lib/dru-ai';
 
 export interface TopicCardData {
   id: TopicId;
@@ -215,6 +216,20 @@ function TopicCard({ card, index, sprint }: { card: TopicCardData; index: number
           ))}
 
         <div className="flex flex-wrap justify-end gap-2 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+          <button
+            type="button"
+            onClick={() =>
+              askDru({
+                context: {
+                  label: card.title,
+                  text: [...card.groups.map(g => `${g.name}\n${g.body}`), 'Memory hook:', ...card.hooks, 'Jebakan:', ...card.traps].join('\n'),
+                },
+              })
+            }
+            className="btn mr-auto"
+          >
+            <MessageCircleQuestionMark className="size-4" /> Tanya Dru topik ini
+          </button>
           <Link href={`/quiz?topic=${card.id}`} className="btn">
             Kuis topik ini saja
           </Link>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Archivo, Geist_Mono } from 'next/font/google';
 import { Header } from '@/components/Header';
+import { DruChat } from '@/components/brand/DruChat';
 import { loadReadme } from '@/lib/content';
 import './globals.css';
 
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh font-sans">
         <Header deadline={readme?.deadline ?? null} />
         <main className="mx-auto w-full max-w-6xl px-4 pb-24 pt-10 sm:px-6">{children}</main>
+        <DruChat />
       </body>
     </html>
   );
