@@ -4,6 +4,7 @@ import { ChevronRight, ListChecks } from 'lucide-react';
 import type { CaseStudyParse } from '@/lib/parse-content';
 import { useStored } from '@/lib/storage';
 import { Markdown } from '@/components/ui/Markdown';
+import { DruTip } from '@/components/brand/DruTip';
 
 const EMPTY: number[] = [];
 
@@ -19,6 +20,10 @@ export function CaseStudyView({ data }: { data: CaseStudyParse }) {
           <h1 className="text-2xl font-semibold tracking-tight">{data.title.replace(/^\d+\s*[—–-]\s*/, '')}</h1>
           {data.intro && <Markdown className="mt-2 text-sm">{data.intro}</Markdown>}
         </div>
+
+        <DruTip mood="thinking" title="Tips Dru:">
+          Pura-pura ini soal sungguhan. Tulis rencanamu dulu, centang checklist penilai, baru buka jawaban referensi.
+        </DruTip>
 
         <section className="panel p-5">
           <h2 className="mb-3 font-mono text-[11px] uppercase tracking-wider text-zinc-500">Skenario soal</h2>

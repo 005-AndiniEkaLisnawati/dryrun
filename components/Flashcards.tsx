@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Check, Eye } from 'lucide-react';
 import { keyPoints, type EnglishParse } from '@/lib/parse-content';
 import { useStored } from '@/lib/storage';
 import { Markdown } from '@/components/ui/Markdown';
+import { DruTip } from '@/components/brand/DruTip';
 
 const EMPTY_IDS: number[] = [];
 const EMPTY_NOTES: Record<string, string> = {};
@@ -29,6 +30,10 @@ export function Flashcards({ data }: { data: EnglishParse }) {
         {data.intro && <Markdown className="mt-2 text-sm">{data.intro}</Markdown>}
       </div>
 
+      <DruTip title="Tips Dru:">
+        Jawab dulu sebelum membuka contoh. Yang dinilai kejelasan, bukan grammar sempurna. Tandai kartu sebagai lancar kalau sudah bisa menjawab tanpa mengintip.
+      </DruTip>
+
       <div className="flex flex-wrap gap-1.5">
         {data.cards.map((c, i) => (
           <button
@@ -37,7 +42,7 @@ export function Flashcards({ data }: { data: EnglishParse }) {
             onClick={() => go(i)}
             className={`size-8 rounded-md border font-mono text-xs ${
               i === idx
-                ? 'border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-900'
+                ? 'border-indigo-600 bg-indigo-600 text-white dark:border-indigo-500 dark:bg-indigo-500'
                 : mastered.includes(c.id)
                   ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-300'
                   : 'border-zinc-200 dark:border-zinc-800'

@@ -13,6 +13,7 @@ import { HooksTable, RenderCycleDiagram } from '@/components/diagrams/ReactDiagr
 import { FetchCachingToggle, MiddlewareToProxy, ParamsPromiseFlow, ServerClientBoundary } from '@/components/diagrams/NextDiagrams';
 import { RequestResponseDiagram, StatusCodeGrid, TokenLifecycle } from '@/components/diagrams/ApiDiagrams';
 import { BoxModelDiagram, FlexPlayground, GitBranchGraph, ScrumCycle, TestingPyramid } from '@/components/diagrams/CssDiagrams';
+import { DruTip } from '@/components/brand/DruTip';
 
 export interface TopicCardData {
   id: TopicId;
@@ -105,6 +106,11 @@ export function CheatSheetView({ intro, tips, cards, extras }: { intro: string; 
             </Link>
           </div>
         </section>
+        <DruTip mood={sprint ? 'cheer' : 'thinking'} title={sprint ? 'Mode Sprint aktif!' : 'Tips Dru:'}>
+          {sprint
+            ? 'Fokus ke memory hook dan jebakan saja. Sisanya bisa dibaca setelah kuis.'
+            : 'Baca diagram dulu, hafalkan memory hook, lalu cek bagian jebakan. Waktu mepet? Nyalakan Mode Sprint.'}
+        </DruTip>
 
         {sprint && (
           <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">

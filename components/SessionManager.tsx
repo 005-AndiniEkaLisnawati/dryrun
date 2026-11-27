@@ -9,6 +9,7 @@ import { splitByHeading } from '@/lib/parse-content';
 import { buildGeneratePrompt, downloadText, fileSlug, toStandardMarkdown } from '@/lib/standard-md';
 import { useSessions, type SavedSession } from '@/lib/storage';
 import { Markdown } from '@/components/ui/Markdown';
+import { DruTip } from '@/components/brand/DruTip';
 
 type Tab = 'md' | 'generate';
 
@@ -144,6 +145,10 @@ function NewSessionForm({ onSave, exampleMarkdown }: { onSave: (s: SavedSession)
         <h1 className="text-2xl font-semibold tracking-tight">Sesi Baru</h1>
         <p className="mt-1 text-sm text-zinc-500">Masukkan posisi dan kualifikasi, lalu upload/paste soal .md atau generate otomatis.</p>
       </div>
+
+      <DruTip mood="cheer" title="Posisi baru?">
+        Paste kualifikasi dari job description selengkap mungkin. Makin detail, makin relevan soal dan cheat sheet yang kubuat.
+      </DruTip>
 
       <div className="panel space-y-4 p-5">
         <label className="block">

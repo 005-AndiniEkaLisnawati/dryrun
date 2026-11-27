@@ -4,6 +4,7 @@ import { ChevronRight, Terminal } from 'lucide-react';
 import type { CodingDrill } from '@/lib/parse-content';
 import { useStored } from '@/lib/storage';
 import { CodeBlock } from '@/components/ui/CodeBlock';
+import { DruTip } from '@/components/brand/DruTip';
 
 type Status = 'todo' | 'doing' | 'done';
 const EMPTY: Record<string, Status> = {};
@@ -29,6 +30,12 @@ export function CodingDrills({ drills }: { drills: CodingDrill[] }) {
           </p>
         </div>
       </div>
+
+      <DruTip mood={done === drills.length && drills.length > 0 ? 'cheer' : 'thinking'} title={done === drills.length && drills.length > 0 ? 'Semua lulus!' : 'Tips Dru:'}>
+        {done === drills.length && drills.length > 0
+          ? 'Keren, semua test hijau. Coba kerjakan ulang yang tersulit tanpa melihat jawaban.'
+          : 'Kerjakan satu drill, jalankan test, lalu tandai lulus. Kalau mentok lebih dari 15 menit, intip solusinya lalu ulangi dari nol.'}
+      </DruTip>
 
       <div className="panel p-4">
         <div className="mb-2 flex items-center gap-2 text-sm font-semibold">

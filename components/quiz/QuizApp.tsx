@@ -17,11 +17,13 @@ import {
   Zap,
 } from 'lucide-react';
 import { parseQuiz, type OptionKey, type Question } from '@/lib/parse-quiz';
+import { Mascot } from '@/components/brand/Mascot';
 import { scoreByTopic, shuffle, stratifiedSample } from '@/lib/quiz-logic';
 import { downloadText, fileSlug, toStandardMarkdown } from '@/lib/standard-md';
 import { useSessions, useStored } from '@/lib/storage';
 import { TOPIC_BY_ID, type TopicId } from '@/lib/topics';
 import { Markdown } from '@/components/ui/Markdown';
+import { DruTip } from '@/components/brand/DruTip';
 
 interface QuizSet {
   id: string;
@@ -188,6 +190,9 @@ function QuizRunner({
             </button>
           </div>
         </div>
+        <DruTip title="Tips Dru:">
+          Mulai dari Sprint 15 soal untuk pemanasan. Target ≥85%. Soal yang ragu, tandai pakai bookmark biar bisa diulang.
+        </DruTip>
 
         {localMeta.source === 'example' && !set.custom && (
           <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
@@ -517,8 +522,12 @@ function Results({
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div className="panel p-6 text-center">
-        <div className="font-mono text-xs uppercase tracking-wider text-zinc-500">{run.label}</div>
+      <div className="panel relative isolate overflow-hidden p-6 text-center">
+        <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b ${pct >= 85 ? 'from-emerald-100/70 dark:from-emerald-500/10' : pct >= 70 ? 'from-amber-100/70 dark:from-amber-500/10' : 'from-rose-100/70 dark:from-rose-500/10'} to-transparent`} />
+        <div className="relative mx-auto w-fit">
+          <Mascot mood={pct >= 85 ? 'cheer' : pct >= 70 ? 'happy' : 'oops'} size={110} className="text-indigo-950" />
+        </div>
+        <div className="relative mt-2 font-mono text-xs uppercase tracking-wider text-zinc-500">{run.label}</div>
         <div className="mt-2 text-5xl font-semibold tabular-nums tracking-tight">
           {correctIds.length}
           <span className="text-2xl text-zinc-400">/{total}</span>
