@@ -14,16 +14,17 @@ export interface DruAiSettings {
 export const AI_SETTINGS_KEY = 'dryrun.ai';
 
 export const AI_PRESETS = [
-  { id: 'ollama', label: 'Ollama', baseUrl: 'http://localhost:11434/v1', model: 'hermes3:3b' },
+  { id: 'ollama', label: 'Ollama', baseUrl: 'http://localhost:11434/v1', model: 'qwen2.5:7b' },
   { id: 'lmstudio', label: 'LM Studio', baseUrl: 'http://localhost:1234/v1', model: '' },
 ] as const;
 
 export const DEFAULT_AI: DruAiSettings = { baseUrl: AI_PRESETS[0].baseUrl, model: AI_PRESETS[0].model, apiKey: '' };
 
+// Diuji dengan soal event loop: model 3B sering salah menjelaskan, 7B ke atas akurat.
 export const MODEL_SUGGESTIONS = [
-  { id: 'hermes3:3b', note: '±2 GB · paling ringan, cocok laptop tanpa GPU' },
-  { id: 'hermes3', note: '±4,7 GB · Hermes 3 8B, penjelasan lebih matang' },
-  { id: 'qwen2.5:7b', note: '±4,7 GB · bahasa Indonesia paling rapi' },
+  { id: 'qwen2.5:7b', note: '±4,7 GB · disarankan: akurat & bahasa Indonesia rapi' },
+  { id: 'hermes3', note: '±4,7 GB · Hermes 3 8B' },
+  { id: 'hermes3:3b', note: '±2 GB · cepat, tapi penjelasan teknis sering keliru' },
 ];
 
 export interface ChatMsg {

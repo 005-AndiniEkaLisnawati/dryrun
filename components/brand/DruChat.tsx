@@ -352,7 +352,7 @@ function SetupView({ settings, onChange, onDone }: { settings: DruAiSettings; on
           </Step>
           <Step n="b">
             Unduh modelnya lewat Terminal:
-            <Cmd>{`ollama pull ${settings.model || 'hermes3:3b'}`}</Cmd>
+            <Cmd>{`ollama pull ${settings.model || 'qwen2.5:7b'}`}</Cmd>
           </Step>
           {!isLocalOrigin && isOllama && (
             <Step n="c">
