@@ -15,9 +15,9 @@ export default function CheatSheetPage() {
   if (!cs.parsed) {
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-semibold tracking-tight">Cheat Sheet</h1>
+        <h1 className="text-4xl sm:text-5xl">Cheat Sheet</h1>
         <p className="text-sm text-zinc-500">
-          Folder <code className="font-mono">content/assessment-prep-agit/</code> tidak ditemukan, jadi yang ditampilkan adalah contoh bawaan.
+          Folder <code className="font-mono">content/default/</code> tidak ditemukan, jadi yang ditampilkan adalah contoh bawaan.
         </p>
         <div className="panel p-5">
           <Markdown>{cs.markdown}</Markdown>

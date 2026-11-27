@@ -157,7 +157,7 @@ function QuizRunner({
       <div className="mx-auto max-w-3xl space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Kuis Pilihan Ganda</h1>
+            <h1 className="text-4xl sm:text-5xl">Kuis Pilihan Ganda</h1>
             <p className="mt-1 text-sm text-zinc-500">
               {set.questions.length} soal · {topics.length} topik · feedback instan dan pembahasan di setiap soal
             </p>
@@ -190,7 +190,7 @@ function QuizRunner({
             </button>
           </div>
         </div>
-        <DruTip title="Tips Dru:">
+        <DruTip>
           Mulai dari Sprint 15 soal untuk pemanasan. Target ≥85%. Soal yang ragu, tandai pakai bookmark biar bisa diulang.
         </DruTip>
 
@@ -518,25 +518,31 @@ function Results({
   const pct = Math.round((correctIds.length / total) * 100);
   const topics = scoreByTopic(set.questions, run.order, run.answers, label);
   const weak = topics.filter(t => t.correct / t.total < 0.8);
-  const verdict = pct >= 85 ? 'Siap tempur 🚀' : pct >= 70 ? 'Hampir! Perkuat topik yang lemah.' : 'Baca ulang cheat sheet, lalu coba lagi.';
+  const verdict = pct >= 85 ? 'Siap tempur. Pertahankan ritmenya.' : pct >= 70 ? 'Hampir! Perkuat topik yang lemah.' : 'Baca ulang cheat sheet, lalu coba lagi.';
+  const stamp = pct >= 85 ? 'Lolos kualifikasi' : pct >= 70 ? 'Hampir' : 'Ulangi lap';
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div className="panel relative isolate overflow-hidden p-6 text-center">
-        <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b ${pct >= 85 ? 'from-emerald-100/70 dark:from-emerald-500/10' : pct >= 70 ? 'from-amber-100/70 dark:from-amber-500/10' : 'from-rose-100/70 dark:from-rose-500/10'} to-transparent`} />
-        <div className="relative mx-auto w-fit">
-          <Mascot mood={pct >= 85 ? 'cheer' : pct >= 70 ? 'happy' : 'oops'} size={110} className="text-indigo-950" />
+      <div className="panel relative overflow-hidden px-6 pb-7 pt-5 sm:px-10">
+        <div className="flex items-baseline justify-between border-b-4 border-ink pb-2 dark:border-zinc-100">
+          <span className="label text-ink dark:text-zinc-200">Hasil · {run.label}</span>
+          <span className="label">Target ≥ 85%</span>
         </div>
-        <div className="relative mt-2 font-mono text-xs uppercase tracking-wider text-zinc-500">{run.label}</div>
-        <div className="mt-2 text-5xl font-semibold tabular-nums tracking-tight">
-          {correctIds.length}
-          <span className="text-2xl text-zinc-400">/{total}</span>
+        <div className="mt-6 grid items-center gap-6 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
+          <Mascot mood={pct >= 85 ? 'cheer' : pct >= 70 ? 'happy' : 'oops'} size={96} />
+          <div>
+            <div className="display text-8xl tabular-nums sm:text-9xl">
+              {correctIds.length}
+              <span className="text-5xl text-zinc-400">/{total}</span>
+            </div>
+            <p className="mt-2 text-zinc-600 dark:text-zinc-400">{verdict}</p>
+          </div>
+          <div className="flex flex-col items-start gap-3 sm:items-end">
+            <span className="display text-6xl tabular-nums text-track">{pct}%</span>
+            <span className={`label px-2.5 py-1 text-white ${pct >= 85 ? 'bg-emerald-600' : pct >= 70 ? 'bg-ink dark:bg-zinc-700' : 'bg-track'}`}>{stamp}</span>
+          </div>
         </div>
-        <div className={`mt-1 text-lg font-medium ${pct >= 85 ? 'text-emerald-600 dark:text-emerald-400' : pct >= 70 ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400'}`}>
-          {pct}%
-        </div>
-        <p className="mt-1 text-sm text-zinc-500">{verdict} Target: ≥85%.</p>
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
+        <div className="mt-7 flex flex-wrap gap-2">
           {wrongIds.length > 0 && (
             <button type="button" className="btn-primary" onClick={() => onRestart(wrongIds, 'Ulangi yang salah')}>
               <RotateCcw className="size-4" /> Ulangi {wrongIds.length} soal yang salah

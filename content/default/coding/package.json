@@ -1,0 +1,9 @@
+{
+  "name": "dryrun-coding-drills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:solution": "SOLUTION=1 node --test tests/*.test.js"
+  }
+}

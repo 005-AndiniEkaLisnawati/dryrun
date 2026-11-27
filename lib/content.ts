@@ -11,8 +11,8 @@ import {
   type CodingDrill,
 } from './parse-content';
 
-/** Folder materi pribadi (di-ignore git). */
-export const CONTENT_DIR = path.join(process.cwd(), 'content', 'assessment-prep-agit');
+/** Folder materi assessment (ikut ter-commit & ter-deploy). */
+export const CONTENT_DIR = path.join(process.cwd(), 'content', 'default');
 /** Template bawaan yang ikut ter-commit. */
 export const EXAMPLE_FILE = path.join(process.cwd(), 'examples', 'sample-assessment.md');
 
@@ -69,7 +69,7 @@ export interface QuizSource {
 export function loadQuiz(): QuizSource {
   const md = read(FILES.quiz);
   if (md) {
-    return { id: 'local-agit', title: 'Materi AGIT — Front-end (Next.js)', source: 'local', markdown: md, result: parseQuiz(md) };
+    return { id: 'local-default', title: 'Materi bawaan', source: 'local', markdown: md, result: parseQuiz(md) };
   }
   const ex = readExample();
   return { id: 'example', title: 'Contoh bawaan', source: 'example', markdown: ex, result: parseQuiz(ex) };

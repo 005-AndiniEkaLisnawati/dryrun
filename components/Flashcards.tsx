@@ -26,11 +26,11 @@ export function Flashcards({ data }: { data: EnglishParse }) {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">English Interview: Flashcards</h1>
+        <h1 className="text-4xl sm:text-5xl">English Interview: Flashcards</h1>
         {data.intro && <Markdown className="mt-2 text-sm">{data.intro}</Markdown>}
       </div>
 
-      <DruTip title="Tips Dru:">
+      <DruTip>
         Jawab dulu sebelum membuka contoh. Yang dinilai kejelasan, bukan grammar sempurna. Tandai kartu sebagai lancar kalau sudah bisa menjawab tanpa mengintip.
       </DruTip>
 
@@ -70,7 +70,7 @@ export function Flashcards({ data }: { data: EnglishParse }) {
             className="field min-h-24"
             value={notes[card.id] ?? ''}
             onChange={e => setNotes(n => ({ ...n, [card.id]: e.target.value }))}
-            placeholder="I'm a frontend developer who…"
+            placeholder="I'm a … who …"
           />
         </label>
 

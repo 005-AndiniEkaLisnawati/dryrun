@@ -15,10 +15,10 @@ npm run build      # cek TypeScript + build production
 
 | Path | Ikut di-commit? | Isi |
 |---|---|---|
-| `content/assessment-prep-agit/` | ❌ (di `.gitignore`) | Materi pribadi: `README.md`, `01`–`04*.md`, `coding/` |
+| `content/default/` | ✅ | Paket materi bawaan (contoh): `README.md`, `01`–`04*.md`, `coding/`. Ganti dengan materimu sendiri. |
 | `examples/sample-assessment.md` | ✅ | Template format `.md` standar, dipakai jika `content/` tidak ada |
 
-Aplikasi otomatis membaca file di `content/assessment-prep-agit/` saat halaman dirender.
+Aplikasi otomatis membaca file di `content/default/` saat halaman dirender.
 
 ### Format `.md` standar (untuk Upload/Paste & Export)
 
@@ -58,7 +58,7 @@ Tanpa API key, `/api/generate` membalas `501` beserta prompt-nya, dan UI menampi
 app/            halaman (overview, cheatsheet, quiz, case, english, coding, session) + api/generate
 components/     UI, diagram interaktif (components/diagrams), quiz engine
 lib/            parser markdown, loader konten, topik/memory hook, format .md standar
-content/        materi pribadi (ignored)
+content/        materi assessment (ikut ter-deploy)
 examples/       template bawaan
 ```
 

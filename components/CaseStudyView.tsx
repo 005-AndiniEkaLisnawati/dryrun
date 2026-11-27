@@ -17,11 +17,11 @@ export function CaseStudyView({ data }: { data: CaseStudyParse }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0 space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">{data.title.replace(/^\d+\s*[—–-]\s*/, '')}</h1>
+          <h1 className="text-4xl sm:text-5xl">{data.title.replace(/^\d+\s*[—–-]\s*/, '')}</h1>
           {data.intro && <Markdown className="mt-2 text-sm">{data.intro}</Markdown>}
         </div>
 
-        <DruTip mood="thinking" title="Tips Dru:">
+        <DruTip mood="thinking">
           Pura-pura ini soal sungguhan. Tulis rencanamu dulu, centang checklist penilai, baru buka jawaban referensi.
         </DruTip>
 

@@ -26,7 +26,7 @@ export function SessionManager({ selectedId, exampleMarkdown }: { selectedId: st
           <Plus className="size-4" /> Sesi baru
         </Link>
         <Link href="/cheatsheet" className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-900">
-          <FileText className="size-4" /> Materi AGIT (lokal)
+          <FileText className="size-4" /> Materi bawaan
         </Link>
         {sessions.map(s => (
           <Link
@@ -142,7 +142,7 @@ function NewSessionForm({ onSave, exampleMarkdown }: { onSave: (s: SavedSession)
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Sesi Baru</h1>
+        <h1 className="text-4xl sm:text-5xl">Sesi Baru</h1>
         <p className="mt-1 text-sm text-zinc-500">Masukkan posisi dan kualifikasi, lalu upload/paste soal .md atau generate otomatis.</p>
       </div>
 
@@ -153,7 +153,7 @@ function NewSessionForm({ onSave, exampleMarkdown }: { onSave: (s: SavedSession)
       <div className="panel space-y-4 p-5">
         <label className="block">
           <span className="mb-1 block text-sm font-medium">Nama Posisi</span>
-          <input className="field" value={position} onChange={e => setPosition(e.target.value)} placeholder="mis. Front-end Developer (Next.js)" />
+          <input className="field" value={position} onChange={e => setPosition(e.target.value)} placeholder="mis. Data Analyst, Backend Engineer, UI Designer" />
         </label>
         <label className="block">
           <span className="mb-1 block text-sm font-medium">Kualifikasi Pekerjaan</span>
@@ -285,7 +285,7 @@ function SessionPreview({ session, onDelete }: { session: SavedSession; onDelete
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">{session.position}</h1>
+          <h1 className="text-4xl sm:text-5xl">{session.position}</h1>
           <p className="mt-1 text-sm text-zinc-500">
             {parsed.questions.length} soal · {topics.length} topik · sumber: {session.source}
           </p>

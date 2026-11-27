@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  // Route dinamis (/quiz, /session, …) membaca materi via fs saat runtime,
+  // jadi pastikan folder content/ ikut dibundel ke server (mis. Vercel).
+  outputFileTracingIncludes: {
+    '/*': ['./content/**/*', './examples/**/*'],
+  },
   experimental: {
     agentFeedback: true,
   },

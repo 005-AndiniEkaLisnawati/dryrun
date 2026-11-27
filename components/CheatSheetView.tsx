@@ -78,7 +78,7 @@ export function CheatSheetView({ intro, tips, cards, extras }: { intro: string; 
       <div className="min-w-0 space-y-8">
         <section className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Visual Cheat Sheet</h1>
+            <h1 className="text-4xl sm:text-5xl">Visual Cheat Sheet</h1>
             <p className="mt-1 max-w-2xl text-sm text-zinc-500">
               Pahami lewat diagram, ingat lewat memory hook, hindari jebakan. {intro && <span className="text-zinc-400">{intro.replace(/[*`]/g, '')}</span>}
             </p>
@@ -106,7 +106,7 @@ export function CheatSheetView({ intro, tips, cards, extras }: { intro: string; 
             </Link>
           </div>
         </section>
-        <DruTip mood={sprint ? 'cheer' : 'thinking'} title={sprint ? 'Mode Sprint aktif!' : 'Tips Dru:'}>
+        <DruTip mood={sprint ? 'cheer' : 'thinking'} title={sprint ? 'Mode Sprint aktif!' : 'Catatan Dru'}>
           {sprint
             ? 'Fokus ke memory hook dan jebakan saja. Sisanya bisa dibaca setelah kuis.'
             : 'Baca diagram dulu, hafalkan memory hook, lalu cek bagian jebakan. Waktu mepet? Nyalakan Mode Sprint.'}

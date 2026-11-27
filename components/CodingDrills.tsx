@@ -24,14 +24,14 @@ export function CodingDrills({ drills }: { drills: CodingDrill[] }) {
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Coding Drills</h1>
+          <h1 className="text-4xl sm:text-5xl">Coding Drills</h1>
           <p className="mt-1 text-sm text-zinc-500">
             {drills.length} latihan dengan test otomatis (Node bawaan, tanpa <code className="font-mono">npm install</code>). {done}/{drills.length} lulus.
           </p>
         </div>
       </div>
 
-      <DruTip mood={done === drills.length && drills.length > 0 ? 'cheer' : 'thinking'} title={done === drills.length && drills.length > 0 ? 'Semua lulus!' : 'Tips Dru:'}>
+      <DruTip mood={done === drills.length && drills.length > 0 ? 'cheer' : 'thinking'} title={done === drills.length && drills.length > 0 ? 'Semua lulus!' : 'Catatan Dru'}>
         {done === drills.length && drills.length > 0
           ? 'Keren, semua test hijau. Coba kerjakan ulang yang tersulit tanpa melihat jawaban.'
           : 'Kerjakan satu drill, jalankan test, lalu tandai lulus. Kalau mentok lebih dari 15 menit, intip solusinya lalu ulangi dari nol.'}
@@ -43,7 +43,7 @@ export function CodingDrills({ drills }: { drills: CodingDrill[] }) {
         </div>
         <CodeBlock
           lang="bash"
-          code={`cd content/assessment-prep-agit/coding
+          code={`cd content/default/coding
 npm test                     # cek jawabanmu (exercises/)
 npm run test:solution        # cek kunci jawaban (solutions/)
 node --test tests/01-debounce.test.js   # satu soal saja`}
